@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chess Debate Voting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1b1b1b;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 { color: #4CAF50; }
+
+    /* Grid container for 2 columns */
+    .debate-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .debate {
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 12px;
+    }
+
+    .debate h2 { margin-bottom: 10px; }
+    .debate p { margin-bottom: 15px; }
+    .options button {
+      margin: 10px;
+      padding: 12px 22px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+    }
+
+    /* Button colors */
+    .queen { background: #ff4c4c; }
+    .rooks { background: #2196F3; }
+    .bishop { background: #9C27B0; }
+    .knight { background: #FFC107; color: #000; }
+    .e4 { background: #4CAF50; }
+    .d4 { background: #FF9800; color: #000; }
+    .kasparov { background: #FF5722; }
+    .carlsen { background: #03A9F4; }
+    .fischer { background: #8BC34A; color: #000; }
+    .yes { background: #4CAF50; }
+    .no { background: #F44336; }
+    .chesscom { background: #2196F3; }
+    .lichess { background: #000; }
+    .caro { background: #9C27B0; }
+    .french { background: #FF9800; color: #000; }
+    .accepted { background: #03A9F4; }
+    .declined { background: #FF5722; }
+
+    .results { margin-top: 15px; font-size: 18px; }
+
+    @media (max-width: 800px) {
+      .debate-container {
+        grid-template-columns: 1fr; /* Mobile: 1 column */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Chess Debate Voting</h1>
+
+  <!-- First row: Debates 1–4 -->
+  <div class="debate-container">
+    <!-- Debate 1 -->
+    <div class="debate">
+      <h2>Who would win?</h2>
+      <p>Queen vs 2 Rooks</p>
+      <div class="options">
+        <button class="queen" onclick="vote('queen_vs_2_rooks', 'queen')">Queen</button>
+        <button class="rooks" onclick="vote('queen_vs_2_rooks', 'rooks')">2 Rooks</button>
+      </div>
+      <div class="results">
+        <p>Queen: <span id="queen_vs_2_rooks_queen">0%</span></p>
+        <p>2 Rooks: <span id="queen_vs_2_rooks_rooks">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 2 -->
+    <div class="debate">
+      <h2>Who would win?</h2>
+      <p>Bishop vs Knight</p>
+      <div class="options">
+        <button class="bishop" onclick="vote('bishop_vs_knight', 'bishop')">Bishop</button>
+        <button class="knight" onclick="vote('bishop_vs_knight', 'knight')">Knight</button>
+      </div>
+      <div class="results">
+        <p>Bishop: <span id="bishop_vs_knight_bishop">0%</span></p>
+        <p>Knight: <span id="bishop_vs_knight_knight">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 3 -->
+    <div class="debate">
+      <h2>Which opening do you prefer?</h2>
+      <p>e4 vs d4</p>
+      <div class="options">
+        <button class="e4" onclick="vote('e4_vs_d4', 'e4')">e4</button>
+        <button class="d4" onclick="vote('e4_vs_d4', 'd4')">d4</button>
+      </div>
+      <div class="results">
+        <p>e4: <span id="e4_vs_d4_e4">0%</span></p>
+        <p>d4: <span id="e4_vs_d4_d4">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 4 -->
+    <div class="debate">
+      <h2>Who is the GOAT of Chess?</h2>
+      <div class="options">
+        <button class="kasparov" onclick="vote('goat_chess', 'kasparov')">Garry Kasparov</button>
+        <button class="carlsen" onclick="vote('goat_chess', 'carlsen')">Magnus Carlsen</button>
+        <button class="fischer" onclick="vote('goat_chess', 'fischer')">Bobby Fischer</button>
+      </div>
+      <div class="results">
+        <p>Garry Kasparov: <span id="goat_chess_kasparov">0%</span></p>
+        <p>Magnus Carlsen: <span id="goat_chess_carlsen">0%</span></p>
+        <p>Bobby Fischer: <span id="goat_chess_fischer">0%</span></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second row: Debates 5–8 -->
+  <div class="debate-container">
+    <!-- Debate 5 -->
+    <div class="debate">
+      <h2>Should stalemate be a draw?</h2>
+      <div class="options">
+        <button class="yes" onclick="vote('stalemate_draw', 'yes')">Yes</button>
+        <button class="no" onclick="vote('stalemate_draw', 'no')">No</button>
+      </div>
+      <div class="results">
+        <p>Yes: <span id="stalemate_draw_yes">0%</span></p>
+        <p>No: <span id="stalemate_draw_no">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 6 -->
+    <div class="debate">
+      <h2>Which platform do you prefer?</h2>
+      <div class="options">
+        <button class="chesscom" onclick="vote('platform_choice', 'chesscom')">Chess.com</button>
+        <button class="lichess" onclick="vote('platform_choice', 'lichess')">Lichess</button>
+      </div>
+      <div class="results">
+        <p>Chess.com: <span id="platform_choice_chesscom">0%</span></p>
+        <p>Lichess: <span id="platform_choice_lichess">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 7 -->
+    <div class="debate">
+      <h2>Which opening do you prefer?</h2>
+      <p>Caro-Kann vs French Defense</p>
+      <div class="options">
+        <button class="caro" onclick="vote('opening_choice', 'caro')">Caro-Kann</button>
+        <button class="french" onclick="vote('opening_choice', 'french')">French Defense</button>
+      </div>
+      <div class="results">
+        <p>Caro-Kann: <span id="opening_choice_caro">0%</span></p>
+        <p>French Defense: <span id="opening_choice_french">0%</span></p>
+      </div>
+    </div>
+
+    <!-- Debate 8 -->
+    <div class="debate">
+      <h2>Which is stronger?</h2>
+      <p>Queen's Gambit: Accepted vs Declined</p>
+      <div class="options">
+        <button class="accepted" onclick="vote('qga_vs_qgd', 'accepted')">Accepted</button>
+        <button class="declined" onclick="vote('qga_vs_qgd', 'declined')">Declined</button>
+      </div>
+      <div class="results">
+        <p>Accepted: <span id="qga_vs_qgd_accepted">0%</span></p>
+        <p>Declined: <span id="qga_vs_qgd_declined">0%</span></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const debates = {
+      "queen_vs_2_rooks": JSON.parse(localStorage.getItem("queen_vs_2_rooks")) || { queen: 0, rooks: 0 },
+      "bishop_vs_knight": JSON.parse(localStorage.getItem("bishop_vs_knight")) || { bishop: 0, knight: 0 },
+      "e4_vs_d4": JSON.parse(localStorage.getItem("e4_vs_d4")) || { e4: 0, d4: 0 },
+      "goat_chess": JSON.parse(localStorage.getItem("goat_chess")) || { kasparov: 0, carlsen: 0, fischer: 0 },
+      "stalemate_draw": JSON.parse(localStorage.getItem("stalemate_draw")) || { yes: 0, no: 0 },
+      "platform_choice": JSON.parse(localStorage.getItem("platform_choice")) || { chesscom: 0, lichess: 0 },
+      "opening_choice": JSON.parse(localStorage.getItem("opening_choice")) || { caro: 0, french: 0 },
+      "qga_vs_qgd": JSON.parse(localStorage.getItem("qga_vs_qgd")) || { accepted: 0, declined: 0 }
+    };
+
+    function updateUI() {
+      for (let debate in debates) {
+        const total = Object.values(debates[debate]).reduce((a,b) => a+b, 0) || 1;
+        for (let option in debates[debate]) {
+          document.getElementById(`${debate}_${option}`).innerText = ((debates[debate][option]/total)*100).toFixed(1) + "%";
+        }
+      }
+    }
+
+    function vote(debateKey, option) {
+      if (localStorage.getItem(debateKey + "_voted")) {
+        alert("You already voted for this debate!");
+        return;
+      }
+      debates[debateKey][option]++;
+      localStorage.setItem(debateKey, JSON.stringify(debates[debateKey]));
+      localStorage.setItem(debateKey + "_voted", "true");
+      updateUI();
+    }
+
+    updateUI();
+  </script>
+
+</body>
+</html>
